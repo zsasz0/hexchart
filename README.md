@@ -98,8 +98,6 @@ java -jar target/hexchart-1.0.0.jar examples/user-payment-hexagonal -o diagram.h
 
 ![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
 
-The empty `Example` hexagon is the application's root package (`com.example`), which hexchart also renders as a hexagon because it holds the Spring Boot entry point.
-
 ## Descriptions
 
 Document your hexagons and components in `hexagonal-descriptions.json` in the project root. It is loaded automatically.
