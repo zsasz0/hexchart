@@ -6,7 +6,7 @@ hexchart scans a Java/Maven project that uses hexagonal architecture (ports and 
 
 ![hexchart details view: hexagons, ports, adapters and cross-hexagon links](docs/details-view.png)
 
-*Details view: driving and driven adapters, inbound and outbound ports, hexagon cores, and cross-hexagon links.*
+*Details view: driving and driven adapters, inbound and outbound ports, hexagon cores, and cross-hexagon links — generated from the [example project](#example).*
 
 ![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
 
@@ -18,7 +18,7 @@ hexchart scans a Java/Maven project that uses hexagonal architecture (ports and 
 - [Quick start](#quick-start)
 - [Usage](#usage)
 - [Features](#features)
-- [Screenshots](#screenshots)
+- [Example](#example)
 - [Descriptions](#descriptions)
 - [Project conventions](#project-conventions)
 - [Development](#development)
@@ -85,15 +85,28 @@ These apply to the default `--style new`.
 | Search | The filter box highlights matching ports and classes |
 | Flow tracing | Click an End-to-end request flow pill at the bottom to highlight the full path |
 
-## Screenshots
+## Example
+
+[`examples/user-payment-hexagonal`](examples/user-payment-hexagonal) is a small Spring Boot project to try hexchart on. It is a simple modular monolith with **two modules**: `payment` (consumer) and `user` (provider).
+
+`payment` needs something from `user` — does this user exist, and what is their name and email — but it must not import the User module. So `payment` declares its own outbound ports (`UserReferencePort`, `UserProfilePort`) and implements both with a single **ACL adapter**, `UserAclAdapter`, which calls User's public `GetUserPort` in-process. That ACL is the purple arrow between the two hexagons in the overview.
+
+Generate both views from the example:
+
+```bash
+mvn package
+java -jar target/hexchart-1.0.0.jar examples/user-payment-hexagonal -o diagram.html
+```
 
 **Details view** — the full component-level diagram:
 
 ![hexchart details view: hexagons, ports, adapters and cross-hexagon links](docs/details-view.png)
 
-**Overview** — zoomed out to hexagon level, with ACL arrows between hexagons:
+**Overview** — zoomed out to hexagon level, with the ACL arrow between Payment and User:
 
 ![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
+
+The empty `Example` hexagon is the application's root package (`com.example`), which hexchart also renders as a hexagon because it holds the Spring Boot entry point.
 
 ## Descriptions
 

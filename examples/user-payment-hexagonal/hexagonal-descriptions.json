@@ -1,0 +1,240 @@
+{
+  "hexagons": {
+    "payment": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "example": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    }
+  },
+  "components": {
+    "payment_PaymentController": {
+      "name": "PaymentController",
+      "hexagon": "payment",
+      "kind": "Driving Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_PaymentExceptionHandler": {
+      "name": "PaymentExceptionHandler",
+      "hexagon": "payment",
+      "kind": "Driving Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_UserPaymentsController": {
+      "name": "UserPaymentsController",
+      "hexagon": "payment",
+      "kind": "Driving Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_CreatePaymentPort": {
+      "name": "CreatePaymentPort",
+      "hexagon": "payment",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_GetPaymentPort": {
+      "name": "GetPaymentPort",
+      "hexagon": "payment",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_GetPaymentsForUserPort": {
+      "name": "GetPaymentsForUserPort",
+      "hexagon": "payment",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_GetUserMonthlyPaymentsPort": {
+      "name": "GetUserMonthlyPaymentsPort",
+      "hexagon": "payment",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_PaymentService": {
+      "name": "PaymentService",
+      "hexagon": "payment",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_UserPaymentsService": {
+      "name": "UserPaymentsService",
+      "hexagon": "payment",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_domain_types": {
+      "name": "UnknownUserForPaymentException, UserUnavailableException, Payment, UserMonthlyPayments, UserSummary",
+      "hexagon": "payment",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_PaymentStorePort": {
+      "name": "PaymentStorePort",
+      "hexagon": "payment",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_UserProfilePort": {
+      "name": "UserProfilePort",
+      "hexagon": "payment",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_UserReferencePort": {
+      "name": "UserReferencePort",
+      "hexagon": "payment",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_PaymentJpaAdapter": {
+      "name": "PaymentJpaAdapter",
+      "hexagon": "payment",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "payment_UserAclAdapter": {
+      "name": "UserAclAdapter",
+      "hexagon": "payment",
+      "kind": "ACL Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_UserController": {
+      "name": "UserController",
+      "hexagon": "user",
+      "kind": "Driving Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_UserExceptionHandler": {
+      "name": "UserExceptionHandler",
+      "hexagon": "user",
+      "kind": "Driving Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_CreateUserPort": {
+      "name": "CreateUserPort",
+      "hexagon": "user",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_GetUserPort": {
+      "name": "GetUserPort",
+      "hexagon": "user",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_UserService": {
+      "name": "UserService",
+      "hexagon": "user",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_User": {
+      "name": "User",
+      "hexagon": "user",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_UserStorePort": {
+      "name": "UserStorePort",
+      "hexagon": "user",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "user_UserJpaAdapter": {
+      "name": "UserJpaAdapter",
+      "hexagon": "user",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "example_HexagonalDemoApplication": {
+      "name": "HexagonalDemoApplication",
+      "hexagon": "example",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    }
+  }
+}
