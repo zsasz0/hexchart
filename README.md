@@ -4,14 +4,6 @@ Generate interactive HTML+SVG diagrams of hexagons, ports and adapters from Java
 
 hexchart scans a Java/Maven project that uses hexagonal architecture (ports and adapters) and writes a single self-contained HTML file: a zoomable, clickable diagram of your hexagons, ports, adapters and request flows. Because it is generated from your sources, it stays current as the code changes. It works with a single hexagon, a modular monolith, or multi-module microservices.
 
-![hexchart details view: hexagons, ports, adapters and cross-hexagon links](docs/details-view.png)
-
-*Details view: driving and driven adapters, inbound and outbound ports, hexagon cores, and cross-hexagon links — generated from the [example project](#example).*
-
-![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
-
-*Overview: each hexagon is one module or service; purple arrows are cross-hexagon calls through an ACL.*
-
 ## Contents
 
 - [Requirements](#requirements)
