@@ -1,0 +1,267 @@
+{
+  "hexagons": {
+    "diagram": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis": {
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    }
+  },
+  "components": {
+    "diagram_GenerateDiagramPort": {
+      "name": "GenerateDiagramPort",
+      "hexagon": "diagram",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_DiagramGenerationService": {
+      "name": "DiagramGenerationService",
+      "hexagon": "diagram",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_domain_types": {
+      "name": "ArchitectureLoadResult, ComponentDescription, DiagramFlow, DiagramHexagon, DiagramLink, DiagramModel, DiagramNode, GenerationResult, ProjectDescriptions, RenderStyle",
+      "hexagon": "diagram",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_LoadDescriptionsPort": {
+      "name": "LoadDescriptionsPort",
+      "hexagon": "diagram",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_LoadDiagramModelPort": {
+      "name": "LoadDiagramModelPort",
+      "hexagon": "diagram",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_SaveDescriptionsTemplatePort": {
+      "name": "SaveDescriptionsTemplatePort",
+      "hexagon": "diagram",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_SaveDiagramHtmlPort": {
+      "name": "SaveDiagramHtmlPort",
+      "hexagon": "diagram",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_AnalysisToDiagramAdapter": {
+      "name": "AnalysisToDiagramAdapter",
+      "hexagon": "diagram",
+      "kind": "ACL Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_CliCommandAdapter": {
+      "name": "CliCommandAdapter",
+      "hexagon": "diagram",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_JsonDescriptionsAdapter": {
+      "name": "JsonDescriptionsAdapter",
+      "hexagon": "diagram",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_FileDiagramWriter": {
+      "name": "FileDiagramWriter",
+      "hexagon": "diagram",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_HtmlDiagramRenderer": {
+      "name": "HtmlDiagramRenderer",
+      "hexagon": "diagram",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "diagram_ModernHtmlDiagramRenderer": {
+      "name": "ModernHtmlDiagramRenderer",
+      "hexagon": "diagram",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_DiscoverProjectPort": {
+      "name": "DiscoverProjectPort",
+      "hexagon": "discovery",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_ProjectDiscoveryService": {
+      "name": "ProjectDiscoveryService",
+      "hexagon": "discovery",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_domain_types": {
+      "name": "ArchitectureKind, DiscoveryResult, ModuleRoot, ProjectSources, SourceFile",
+      "hexagon": "discovery",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_ReadJavaFilesPort": {
+      "name": "ReadJavaFilesPort",
+      "hexagon": "discovery",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_ReadProjectModulesPort": {
+      "name": "ReadProjectModulesPort",
+      "hexagon": "discovery",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_FileSystemTreeAdapter": {
+      "name": "FileSystemTreeAdapter",
+      "hexagon": "discovery",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "discovery_MavenPomAdapter": {
+      "name": "MavenPomAdapter",
+      "hexagon": "discovery",
+      "kind": "Driven Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_AnalyzeArchitecturePort": {
+      "name": "AnalyzeArchitecturePort",
+      "hexagon": "analysis",
+      "kind": "Inbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_ArchitectureAnalysisService": {
+      "name": "ArchitectureAnalysisService",
+      "hexagon": "analysis",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_FlowTracer": {
+      "name": "FlowTracer",
+      "hexagon": "analysis",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_LinkResolver": {
+      "name": "LinkResolver",
+      "hexagon": "analysis",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_domain_types": {
+      "name": "AnalysisResult, ArchComponent, ArchEdge, ArchitectureSnapshot, ArchitectureStyle, ComponentRole, EdgeKind, FlowStep, Hexagon, RawProjectInput...",
+      "hexagon": "analysis",
+      "kind": "Hexagon Core",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_LoadRawSourcesPort": {
+      "name": "LoadRawSourcesPort",
+      "hexagon": "analysis",
+      "kind": "Outbound Port",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    },
+    "analysis_DiscoveryToAnalysisAdapter": {
+      "name": "DiscoveryToAnalysisAdapter",
+      "hexagon": "analysis",
+      "kind": "ACL Adapter",
+      "role": "",
+      "description": "",
+      "offers": "",
+      "requests": ""
+    }
+  }
+}
