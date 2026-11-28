@@ -2,9 +2,15 @@
 
 Generate interactive HTML+SVG diagrams of hexagons, ports and adapters from Java/Maven hexagonal projects.
 
-<!-- TODO: add a screenshot or short GIF of the diagram here, e.g. docs/demo.gif -->
-
 hexchart scans a Java/Maven project that uses hexagonal architecture (ports and adapters) and writes a single self-contained HTML file: a zoomable, clickable diagram of your hexagons, ports, adapters and request flows. Because it is generated from your sources, it stays current as the code changes. It works with a single hexagon, a modular monolith, or multi-module microservices.
+
+![hexchart details view: hexagons, ports, adapters and cross-hexagon links](docs/details-view.png)
+
+*Details view: driving and driven adapters, inbound and outbound ports, hexagon cores, and cross-hexagon links.*
+
+![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
+
+*Overview: each hexagon is one module or service; purple arrows are cross-hexagon calls through an ACL.*
 
 ## Contents
 
@@ -12,6 +18,7 @@ hexchart scans a Java/Maven project that uses hexagonal architecture (ports and 
 - [Quick start](#quick-start)
 - [Usage](#usage)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Descriptions](#descriptions)
 - [Project conventions](#project-conventions)
 - [Development](#development)
@@ -77,6 +84,16 @@ These apply to the default `--style new`.
 | Link filters | Toggle Calls, Implements and Cross-hexagon arrows |
 | Search | The filter box highlights matching ports and classes |
 | Flow tracing | Click an End-to-end request flow pill at the bottom to highlight the full path |
+
+## Screenshots
+
+**Details view** — the full component-level diagram:
+
+![hexchart details view: hexagons, ports, adapters and cross-hexagon links](docs/details-view.png)
+
+**Overview** — zoomed out to hexagon level, with ACL arrows between hexagons:
+
+![hexchart overview: hexagon-to-hexagon view with ACL arrows](docs/overview.png)
 
 ## Descriptions
 
