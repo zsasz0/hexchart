@@ -17,7 +17,7 @@ public final class CliCommandAdapter {
 
     public int run(String[] args) {
         if (args == null || args.length == 0) {
-            System.err.println("Usage: hexagonal-diagram-generator <project-dir> [-o <output.html>] [--title <title>] [--style new|old] [--descriptions <file.json>] [--init-descriptions]");
+            System.err.println("Usage: hexchart <project-dir> [-o <output.html>] [--title <title>] [--style new|old] [--descriptions <file.json>] [--init-descriptions]");
             return 2;
         }
         String projectDir = null;

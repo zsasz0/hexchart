@@ -1,109 +1,95 @@
-# Hexagonal Diagram Generator (`prj3`)
+# hexchart
 
-Scans Java/Maven hexagonal projects (single hexagon, modular monolith, or multi-module microservices) and generates a self-contained, interactive **HTML + SVG** architecture diagram with an interactive **Inspector** panel and developer-authored descriptions.
+Generate interactive HTML+SVG diagrams of hexagons, ports and adapters from Java/Maven hexagonal projects.
 
----
+<!-- TODO: add a screenshot or short GIF of the diagram here, e.g. docs/demo.gif -->
 
-## Architecture Overview
+hexchart scans a Java/Maven project that uses hexagonal architecture (ports and adapters) and writes a single self-contained HTML file: a zoomable, clickable diagram of your hexagons, ports, adapters and request flows. Because it is generated from your sources, it stays current as the code changes. It works with a single hexagon, a modular monolith, or multi-module microservices.
 
-`prj3` itself is built as a **3-hexagon modular monolith** in Java 17 (enforced by ArchUnit tests in `ArchitectureTest`):
+## Contents
 
-| Hexagon / Package | Role | Responsibilities |
-|---|---|---|
-| `modules.discovery` | **Provider** | Scans `pom.xml` (single or multi-module) and `src/main/java` to collect Maven modules and `.java` source files. |
-| `modules.analysis` | **Consumer of `discovery` (ACL), Provider to `diagram`** | Parses Java types, classifies hexagonal roles, filters DTOs/entities/repositories/mappers, resolves `CALL` / `IMPL` / `CROSS` links, compacts large cores, and traces end-to-end request flows. |
-| `modules.diagram` | **Consumer of `analysis` (ACL)** | Maps `ArchitectureSnapshot` into `DiagramModel`, loads/templates developer descriptions (`hexagonal-descriptions.json`), and renders interactive HTML+SVG (`modern` or `classic`) via CLI. |
-| `main` | **Composition Root** | `CompositionRoot` and `App` — wires all three hexagons and their ACL adapters. |
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+- [Features](#features)
+- [Descriptions](#descriptions)
+- [Project conventions](#project-conventions)
+- [Development](#development)
+- [License](#license)
 
-### Ports Summary
+## Requirements
 
-- **`modules.discovery`**:
-  - Inbound: `DiscoverProjectPort`
-  - Outbound: `ReadProjectModulesPort`, `ReadJavaFilesPort`
-- **`modules.analysis`**:
-  - Inbound: `AnalyzeArchitecturePort`
-  - Outbound: `LoadRawSourcesPort`
-- **`modules.diagram`**:
-  - Inbound: `GenerateDiagramPort`
-  - Outbound: `LoadDiagramModelPort`, `SaveDiagramHtmlPort`, `LoadDescriptionsPort`, `SaveDescriptionsTemplatePort`
+- Java 17+
+- Maven 3.8+
 
----
-
-## Build & Test
-
-Requires **Java 17+** and **Maven 3.8+**.
+## Quick start
 
 ```bash
-mvn test
+git clone https://github.com/zsasz0/hexchart.git
+cd hexchart
 mvn package
+java -jar target/hexchart-1.0.0.jar /path/to/your-project -o diagram.html
 ```
 
-`mvn test` runs unit tests, integration tests (including generating diagrams for `prj3`, `prj1`, and `prj2` when present), and 9 ArchUnit architecture boundary checks.
+Open `diagram.html` in a browser.
 
----
-
-## CLI Usage
+## Usage
 
 ```bash
-java -jar target/hexagonal-diagram-generator-1.0.0.jar <project-dir> [options]
+java -jar target/hexchart-1.0.0.jar <project-dir> [options]
 ```
-
-### Options
 
 | Flag | Description | Default |
 |---|---|---|
-| `<project-dir>` | Path to the Java/Maven project root | *(required)* |
-| `-o`, `--output <file.html>` | Output HTML file path | `<project-name>-hexagons.html` |
-| `--title "<title>"` | Custom HTML `<title>` | `<projectName> hexagons` |
-| `--style new\|old` | `new` (`modern`: docked ports, Cluster 2D, Inspector) or `old` (`classic`: 5-column layout) | `new` |
-| `--descriptions <file.json>` | Path to a custom descriptions JSON file | `<project-dir>/hexagonal-descriptions.json` |
-| `--init-descriptions` | Creates/updates `hexagonal-descriptions.json` with all discovered hexagons and components (preserving existing entries) | `false` |
+| `<project-dir>` | Path to the Java/Maven project root | required |
+| `-o`, `--output <file.html>` | Output HTML file | `<project-name>-hexagons.html` |
+| `--title "<title>"` | HTML `<title>` | `<projectName> hexagons` |
+| `--style new\|old` | `new`: docked ports, Cluster 2D, Inspector. `old`: classic 5-column layout | `new` |
+| `--descriptions <file.json>` | Custom descriptions file | `<project-dir>/hexagonal-descriptions.json` |
+| `--init-descriptions` | Create or update `hexagonal-descriptions.json` with all discovered hexagons and components, keeping existing entries | `false` |
 
-### Examples
+Examples:
 
 ```bash
-# Generate diagram with default modern style
-java -jar target/hexagonal-diagram-generator-1.0.0.jar . -o prj3-hexagons.html
+# Default (modern) style
+java -jar target/hexchart-1.0.0.jar . -o my-app.html
 
-# Generate or update hexagonal-descriptions.json template alongside the diagram
-java -jar target/hexagonal-diagram-generator-1.0.0.jar . -o prj3-hexagons.html --init-descriptions
+# Create or update the descriptions template
+java -jar target/hexchart-1.0.0.jar . -o my-app.html --init-descriptions
 
-# Generate using a custom descriptions file
-java -jar target/hexagonal-diagram-generator-1.0.0.jar /path/to/app --descriptions docs/arch-desc.json -o app.html
+# Custom descriptions file
+java -jar target/hexchart-1.0.0.jar /path/to/app --descriptions docs/arch-desc.json -o app.html
 
-# Generate classic 5-column style
-java -jar target/hexagonal-diagram-generator-1.0.0.jar . --style old -o prj3-old.html
+# Classic layout
+java -jar target/hexchart-1.0.0.jar . --style old -o my-app-classic.html
 ```
 
----
+## Features
 
-## Interactive Diagram Features (`--style new`)
+These apply to the default `--style new`.
 
-- **Views & Layouts**:
-  - **Details / Overview**: Switch between full component-level diagram and zoomed-out hexagon-to-hexagon overview.
-  - **Vertical / Horizontal / Cluster 2D**: Vertical stack, horizontal row, or draggable 2D canvas with zoom/pan (`Fit`, `-`, `+`, mouse wheel, drag hexagon headers).
-- **Compact / Detailed**:
-  - **Detailed**: Shows all core services, domain types, method signatures, and endpoints.
-  - **Compact**: Collapses each hexagon's core services and domain cards into a single **`Core (N)`** summary card (click `Core (N)` to expand an individual hexagon's core) and hides card method details.
-- **Inspector Panel (`ⓘ` & `ⓘ Inspector`)**:
-  - Click any **card** (port, adapter, core), any **`ⓘ`** button on a hexagon/card, or **`ⓘ Inspector`** in the toolbar to open the right-side Inspector panel.
-  - Displays **Role**, **What it does**, **What it offers**, and **What it requests**, with clickable jump chips to navigate connected components.
-- **Link Filters, Search & Flow Tracing**:
-  - Toggle **Calls**, **Implements**, and **Cross-hexagon** arrows.
-  - Live search box (`Filter ports or classes...`) highlights matching cards.
-  - Click any **End-to-end request flow** pill at the bottom to highlight that full path.
+| Feature | What it does |
+|---|---|
+| Details / Overview | Full component-level diagram, or a zoomed-out hexagon-to-hexagon view |
+| Layouts | Vertical, horizontal, or Cluster 2D: a draggable canvas with zoom and pan (`Fit`, `-`, `+`, mouse wheel, drag hexagon headers) |
+| Compact mode | Collapses each hexagon's core into one `Core (N)` card and hides method details. Click the card to expand that hexagon |
+| Inspector | Click any card, `ⓘ` button, or the toolbar's `ⓘ Inspector` to see a component's role, what it does, what it offers and what it requests, with chips to jump to connected components |
+| Link filters | Toggle Calls, Implements and Cross-hexagon arrows |
+| Search | The filter box highlights matching ports and classes |
+| Flow tracing | Click an End-to-end request flow pill at the bottom to highlight the full path |
 
----
+## Descriptions
 
-## Developer-Authored Descriptions (`hexagonal-descriptions.json`)
+Document your hexagons and components in `hexagonal-descriptions.json` in the project root. It is loaded automatically.
 
-While developing a project, developers can document each hexagon, port, adapter, and core component in `hexagonal-descriptions.json`:
+1. Generate the template:
 
-1. Run `--init-descriptions` once to generate the template:
    ```bash
-   java -jar target/hexagonal-diagram-generator-1.0.0.jar <project-dir> --init-descriptions
+   java -jar target/hexchart-1.0.0.jar <project-dir> --init-descriptions
    ```
-2. Fill in `role`, `description`, `offers`, and `requests` for any hexagon or component:
+
+2. Fill in `role`, `description`, `offers` and `requests`:
+
    ```json
    {
      "hexagons": {
@@ -127,21 +113,43 @@ While developing a project, developers can document each hexagon, port, adapter,
      }
    }
    ```
-3. Re-generate the diagram (`hexagonal-descriptions.json` is loaded automatically if present in `<project-dir>`):
-   - **Filled** fields appear in the Inspector panel.
-   - **Unfilled** `description` fields display **`No description provided yet.`**
 
----
+3. Regenerate the diagram. Filled fields show up in the Inspector. Empty descriptions show "No description provided yet."
 
-## Project Conventions for Accurate Discovery
+## Project conventions
 
-- **Source root**: Java files under `src/main/java` (`src/test/java` is ignored).
-- **Single hexagon / Modular monolith**: One root `pom.xml`; each hexagon is a sub-package under `modules.<hexagonName>.*`.
-- **Microservices**: Root `pom.xml` with `<modules>` (each sub-module becomes a hexagon).
-- **Package → Role mapping**:
-  - `.adapters.inbound` / `.adapter.inbound` → Driving adapter
-  - `.in_ports` / `.port.inbound` / `.ports.inbound` → Inbound port (`interface`)
-  - `.domain` / `.application` → Hexagon core
-  - `.out_ports` / `.port.outbound` / `.ports.outbound` → Outbound port (`interface`)
-  - `.adapters.outbound` / `.adapter.outbound` / `.adapters.*` → Driven adapter (or `ACL` if importing another hexagon's `in_ports` or calling a matching REST `.uri(...)`; `Placeholder` if unwired)
-- **Filtered internal types**: `.dto`, `.entity`, `.repository`, `@Entity`, `JpaRepository`/`CrudRepository`, and standalone `*Mapper` classes are hidden from the diagram to reduce clutter.
+hexchart classifies code by package name. Only `src/main/java` is scanned.
+
+**Layout**
+
+- Single hexagon or modular monolith: one root `pom.xml`, with each hexagon as a sub-package under `modules.<hexagonName>.*`.
+- Microservices: a root `pom.xml` with `<modules>`; each sub-module becomes a hexagon.
+
+**Package to role**
+
+| Package | Role |
+|---|---|
+| `.adapters.inbound`, `.adapter.inbound` | Driving adapter |
+| `.in_ports`, `.port.inbound`, `.ports.inbound` | Inbound port (`interface`) |
+| `.domain`, `.application` | Hexagon core |
+| `.out_ports`, `.port.outbound`, `.ports.outbound` | Outbound port (`interface`) |
+| `.adapters.outbound`, `.adapter.outbound`, `.adapters.*` | Driven adapter |
+
+A driven adapter is shown as an ACL if it imports another hexagon's `in_ports` or calls a matching REST `.uri(...)`, and as a Placeholder if it isn't wired to anything.
+
+Hidden to reduce clutter: `.dto`, `.entity` and `.repository` packages, `@Entity` classes, `JpaRepository` / `CrudRepository`, and standalone `*Mapper` classes.
+
+If your diagram comes out empty, check your package names against the table above.
+
+## Development
+
+```bash
+mvn test      # unit and integration tests, plus 9 ArchUnit boundary checks
+mvn package   # builds target/hexchart-1.0.0.jar
+```
+
+Run `mvn test` before opening a pull request. For how hexchart is structured internally (hexagons, ports, boundaries), see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## License
+
+TODO: add a license.

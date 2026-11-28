@@ -5,11 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>hexagonal-diagram-generator</artifactId>
+    <artifactId>hexchart</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Hexagonal Diagram Generator</name>
+    <name>hexchart</name>
     <description>Scans Java/Maven hexagonal projects and generates interactive HTML+SVG architecture diagrams.</description>
 
     <properties>
